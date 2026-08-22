@@ -1,0 +1,24 @@
+regime: vegetarien
+objectif: musculation
+budget_courses_eur: 50
+proteines_g_jour: 120
+proteines:
+  assiette: souple
+  whey: true
+  creatine: true
+  note: "Whey (~20–30 g) et créatine (3–5 g/j) à part. Inutile de forcer 120 g dans l'assiette chaque jour."
+magasin: Super U
+equipement:
+  - plaques
+  - micro-ondes
+  - blender
+  - congelateur
+four:
+  disponible: cuisine_commune
+  max_par_semaine: 3
+  interdit_si: "flemme du four"
+style:
+  - recettes faciles
+  - peu de vaisselle
+  - batch cooking
+petit_dej_max_recettes: 3

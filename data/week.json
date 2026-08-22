@@ -1,0 +1,81 @@
+{
+  "id": "2026-08-24",
+  "title": "Semaine du 24 août",
+  "budgetMax": 50,
+  "proteinAvg": 95,
+  "cookMinutes": 220,
+  "ovenUses": 1,
+  "consumedEstimate": 32.5,
+  "note": "Vacances, pas de RU, 21 repas maison. Whey à part si un repas est léger. Four une seule fois (patate douce dimanche). Tofu-brocoli avec le riz du placard (pas de quinoa). Udon sans Endori : edamames + cacahuète. Burrata du placard sur les pâtes mercredi soir. Prix tofu/gluten/feta etc. indicatifs — corrige au crayon au Super U.",
+  "days": [
+    { "d": "Lun", "matin": "crepes-proteinees", "midi": "seitan-maison", "soir": "tofu-brocoli-quinoa" },
+    { "d": "Mar", "matin": "porridge", "midi": "pates-epinards-amandes", "soir": "seitan-maison" },
+    { "d": "Mer", "matin": "porridge", "midi": "tofu-brocoli-quinoa", "soir": "pates-burrata" },
+    { "d": "Jeu", "matin": "crepes-proteinees", "midi": "seitan-maison", "soir": "poivrons-tomates-oeufs" },
+    { "d": "Ven", "matin": "porridge", "midi": "poivrons-tomates-oeufs", "soir": "udon-cacahuete-edamame" },
+    { "d": "Sam", "matin": "porridge", "midi": "seitan-maison", "soir": "udon-cacahuete-edamame" },
+    { "d": "Dim", "matin": "porridge", "midi": "pates-epinards-amandes", "soir": "patate-douce-oeufs-feta" }
+  ],
+  "batches": [
+    {
+      "id": "seitan-maison",
+      "name": "Seitan maison + riz",
+      "portions": 4,
+      "when": "Samedi après les courses, ~1 h (TikTok). Riz du placard.",
+      "uses": "Lun midi · Mar soir · Jeu midi · Sam midi — congèle Jeu et Sam si tu cuisines tout samedi."
+    },
+    {
+      "id": "tofu-brocoli-quinoa",
+      "name": "Tofu, brocoli et riz",
+      "portions": 2,
+      "when": "Samedi, ~40 min (TikTok, riz à la place du quinoa).",
+      "uses": "Lun soir · Mer midi"
+    },
+    {
+      "id": "pates-epinards-amandes",
+      "name": "Pâtes épinards (5★)",
+      "portions": 2,
+      "when": "Mardi midi, 15 min. Dimanche midi tu recuis une petite fournée (pâtes du placard).",
+      "uses": "Mar midi · Mer soir (burrata) · Dim midi"
+    },
+    {
+      "id": "poivrons-tomates-oeufs",
+      "name": "Poivrons, tomates et œufs",
+      "portions": 2,
+      "when": "Jeudi soir (TikTok). Le 2e repas = vendredi midi.",
+      "uses": "Jeu soir · Ven midi"
+    },
+    {
+      "id": "udon-cacahuete-edamame",
+      "name": "Udon cacahuète edamame",
+      "portions": 2,
+      "when": "Vendredi soir (TikTok). Beurre de cacahuète du sachet, pas la poudre.",
+      "uses": "Ven soir · Sam soir"
+    },
+    {
+      "id": "patate-douce-oeufs-feta",
+      "name": "Patate douce, œufs et feta",
+      "portions": 1,
+      "when": "Dimanche soir, four de la résidence (le seul aller).",
+      "uses": "Dim soir"
+    }
+  ],
+  "meals": {
+    "crepes-proteinees": { "name": "Crêpes protéinées", "protein": 25, "recipe": "crepes-proteinees" },
+    "porridge": { "name": "Porridge protéiné", "protein": 28, "recipe": "porridge" },
+    "seitan-maison": { "name": "Seitan maison + riz", "protein": 40, "recipe": "seitan-maison" },
+    "tofu-brocoli-quinoa": { "name": "Tofu, brocoli et riz", "protein": 40, "recipe": "tofu-brocoli-quinoa" },
+    "pates-epinards-amandes": { "name": "Pâtes épinards amandes", "protein": 18, "recipe": "pates-epinards-amandes" },
+    "pates-burrata": { "name": "Pâtes épinards + burrata", "protein": 24, "recipe": "pates-epinards-amandes" },
+    "poivrons-tomates-oeufs": { "name": "Poivrons, tomates, œufs", "protein": 24, "recipe": "poivrons-tomates-oeufs" },
+    "udon-cacahuete-edamame": { "name": "Udon cacahuète", "protein": 28, "recipe": "udon-cacahuete-edamame" },
+    "patate-douce-oeufs-feta": { "name": "Patate douce, œufs, feta", "protein": 28, "recipe": "patate-douce-oeufs-feta" }
+  },
+  "shop": [
+    { "aisle": "Protéines", "ids": ["oeufs", "skyr", "tofu", "pois-chiches", "feta", "edamame", "gluten"] },
+    { "aisle": "Féculents", "ids": ["avoine", "pain", "udon"] },
+    { "aisle": "Légumes", "ids": ["brocoli", "tomates-fraiches", "poivron", "oignons", "ail", "patate-douce"] },
+    { "aisle": "Frais", "ids": ["bananes"] },
+    { "aisle": "Épicerie", "ids": ["cacahuete", "soja-sauce", "levure", "bouillon"] }
+  ]
+}

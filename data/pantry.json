@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-08-22T13:37:46",
+  "source": "user",
+  "note": "Stock actuel (avant courses). Après la semaine du 24 août : plus de burrata ni de riz ; pâtes ~1,1 kg ; ~10 œufs s’il te reste la boîte neuve.",
+  "items": [
+    { "id": "oeufs", "name": "Œufs", "qty": 10, "unit": "pièce" },
+    { "id": "riz", "name": "Riz", "qty": 500, "unit": "g" },
+    { "id": "lait", "name": "Lait", "qty": 2000, "unit": "ml" },
+    { "id": "fromage", "name": "Fromage râpé", "qty": 250, "unit": "g" },
+    { "id": "pates", "name": "Pâtes", "qty": 1500, "unit": "g" },
+    { "id": "burrata", "name": "Burrata", "qty": 1, "unit": "pièce" },
+    { "id": "epinards", "name": "Epinards", "qty": 300, "unit": "g" }
+  ]
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#161410" />
+  <title>Semaine du 24 août</title>
+  <style>
+    :root {
+      --bg: #161410; --bg-2: #1e1b16; --ink: #f3eadc; --muted: #b7ae9e;
+      --dim: #8a8274; --line: #2f2b24; --accent: #c9d4a3; --warn: #e0b07a;
+      --pad: max(16px, env(safe-area-inset-left));
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+    header.app {
+      position: sticky; top: 0; z-index: 5; background: var(--bg);
+      padding: calc(12px + env(safe-area-inset-top)) var(--pad) 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    header.app h1 {
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--dim); margin: 0 0 4px;
+    }
+    .totals { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .totals strong { font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+    .totals span { color: var(--muted); font-size: 13px; }
+    .jump {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .jump a {
+      color: var(--accent); text-decoration: none; font: 650 11px/1 sans-serif;
+      letter-spacing: .04em; text-transform: uppercase;
+      border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px;
+      background: var(--bg-2);
+    }
+    main { padding: 12px var(--pad) 24px; }
+    section { padding-top: 8px; }
+    h2 {
+      font-size: 12px; font-weight: 650; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--dim); margin: 22px 0 8px;
+    }
+    .aisle { margin: 18px 0 8px; font-size: 12px; font-weight: 650;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .row {
+      display: grid; grid-template-columns: 28px 1fr auto; gap: 12px;
+      align-items: center; padding: 12px 0; min-height: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row.inv { grid-template-columns: 1fr auto; }
+    .row input { width: 22px; height: 22px; accent-color: var(--accent); }
+    .row:has(input:checked) .name, .row:has(input:checked) .meta, .row:has(input:checked) .price {
+      color: var(--dim); text-decoration: line-through;
+    }
+    .name { font-weight: 600; }
+    .meta { display: inline; color: var(--muted); font-size: 13px; font-weight: 400; }
+    span.meta { display: block; }
+    .price { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+    table.week { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.week th { text-align: left; color: var(--dim); font-size: 11px;
+      text-transform: uppercase; letter-spacing: .06em; padding: 8px 6px; font-weight: 650; }
+    table.week td { padding: 10px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+    table.week .slot { color: var(--muted); font-size: 12px; }
+    a.link { color: var(--ink); font-weight: 600; text-decoration: none; }
+    .ext { color: var(--dim); font-style: italic; font-weight: 500; }
+    .card { background: var(--bg-2); border: 1px solid var(--line); padding: 14px; margin: 10px 0; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p, .card li { color: var(--muted); }
+    .kvs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .kvs div { background: var(--bg-2); border: 1px solid var(--line); padding: 12px; }
+    .kvs b { display: block; font-size: 20px; font-weight: 650; }
+    .kvs span { color: var(--muted); font-size: 12px; }
+    details.recipe { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    details.recipe summary {
+      font-weight: 650; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+    }
+    details.recipe summary::-webkit-details-marker { display: none; }
+    details.recipe .sub { color: var(--muted); font-size: 13px; font-weight: 400; }
+    .uses { margin-top: 8px; font-size: 13px; color: var(--accent); }
+    .note { color: var(--muted); font-size: 14px; margin: 8px 0 16px; }
+    a.tiktok { color: var(--accent); font-weight: 650; word-break: break-all; }
+    .stars { color: var(--warn); margin: 8px 0; }
+    .hint {
+      background: var(--bg-2); border: 1px solid var(--line);
+      padding: 12px; margin: 0 0 16px; font-size: 14px; color: var(--muted);
+    }
+    .hint b { color: var(--ink); }
+    a.txt { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <h1>Semaine du 24 août</h1>
+    <div class="totals">
+      <strong>40,93 € / 50,00 €</strong>
+      <span>21 articles · Super U</span>
+    </div>
+    <nav class="jump">
+      <a href="#courses">Courses</a>
+      <a href="#semaine">Semaine</a>
+      <a href="#recettes">Recettes</a>
+      <a href="#stock">Stock</a>
+      <a href="#budget">Budget</a>
+    </nav>
+  </header>
+  <main>
+    <p class="hint">Safari → Partager → <b>Sur l’écran d’accueil</b> (ou Ajouter à l’écran d’accueil).
+      Ensuite l’icône ouvre cette liste. Version texte : <a class="txt" href="semaine.txt">semaine.txt</a>.</p>
+    <section id="courses">
+      <h2>Courses</h2>
+      <div class="aisle">Protéines</div>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Œufs</span><span class="meta">x12</span></span>
+  <span class="price">2,45 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Skyr 0%</span><span class="meta">1 kg</span></span>
+  <span class="price">3,19 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Tofu</span><span class="meta">2 × 200 g</span></span>
+  <span class="price">4,58 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Pois chiches</span><span class="meta">400 g</span></span>
+  <span class="price">0,89 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Feta</span><span class="meta">200 g</span></span>
+  <span class="price">2,19 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Edamames surgelés</span><span class="meta">400 g</span></span>
+  <span class="price">2,39 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Gluten de blé</span><span class="meta">250 g</span></span>
+  <span class="price">3,49 €</span>
+</label>
+<div class="aisle">Féculents</div>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Flocons d&#x27;avoine</span><span class="meta">500 g</span></span>
+  <span class="price">1,19 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Pain complet</span><span class="meta">400 g</span></span>
+  <span class="price">1,15 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Nouilles udon</span><span class="meta">400 g</span></span>
+  <span class="price">2,19 €</span>
+</label>
+<div class="aisle">Légumes</div>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Brocolis</span><span class="meta">400 g</span></span>
+  <span class="price">1,49 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Tomates</span><span class="meta">1 kg</span></span>
+  <span class="price">1,79 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Poivrons</span><span class="meta">2</span></span>
+  <span class="price">1,80 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Oignons</span><span class="meta">1 kg</span></span>
+  <span class="price">1,39 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Ail</span><span class="meta">1 tête</span></span>
+  <span class="price">0,79 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Patate douce</span><span class="meta">1 grosse</span></span>
+  <span class="price">1,19 €</span>
+</label>
+<div class="aisle">Frais</div>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Bananes</span><span class="meta">1 kg</span></span>
+  <span class="price">1,29 €</span>
+</label>
+<div class="aisle">Épicerie</div>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Beurre de cacahuète</span><span class="meta">350 g</span></span>
+  <span class="price">2,49 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Sauce soja</span><span class="meta">250 ml</span></span>
+  <span class="price">1,25 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Levure maltée</span><span class="meta">80 g</span></span>
+  <span class="price">2,79 €</span>
+</label>
+<label class="row">
+  <input type="checkbox" />
+  <span><span class="name">Bouillon de légumes</span><span class="meta">8 cubes</span></span>
+  <span class="price">0,95 €</span>
+</label>
+    </section>
+    <section id="semaine">
+      <h2>Semaine</h2>
+      <p class="note">Vacances, pas de RU, 21 repas maison. Whey à part si un repas est léger. Four une seule fois (patate douce dimanche). Tofu-brocoli avec le riz du placard (pas de quinoa). Udon sans Endori : edamames + cacahuète. Burrata du placard sur les pâtes mercredi soir. Prix tofu/gluten/feta etc. indicatifs — corrige au crayon au Super U.</p>
+<table class="week">
+  <thead><tr><th></th><th>Matin</th><th>Midi</th><th>Soir</th></tr></thead>
+  <tbody>
+    <tr><td><b>Lun</b></td><td><a class="link" href="#r-crepes-proteinees">Crêpes protéinées</a><div class="slot">~25 g</div></td><td><a class="link" href="#r-seitan-maison">Seitan maison + riz</a><div class="slot">~40 g</div></td><td><a class="link" href="#r-tofu-brocoli-quinoa">Tofu, brocoli et riz</a><div class="slot">~40 g</div></td></tr><tr><td><b>Mar</b></td><td><a class="link" href="#r-porridge">Porridge protéiné</a><div class="slot">~28 g</div></td><td><a class="link" href="#r-pates-epinards-amandes">Pâtes épinards amandes</a><div class="slot">~18 g</div></td><td><a class="link" href="#r-seitan-maison">Seitan maison + riz</a><div class="slot">~40 g</div></td></tr><tr><td><b>Mer</b></td><td><a class="link" href="#r-porridge">Porridge protéiné</a><div class="slot">~28 g</div></td><td><a class="link" href="#r-tofu-brocoli-quinoa">Tofu, brocoli et riz</a><div class="slot">~40 g</div></td><td><a class="link" href="#r-pates-epinards-amandes">Pâtes épinards + burrata</a><div class="slot">~24 g</div></td></tr><tr><td><b>Jeu</b></td><td><a class="link" href="#r-crepes-proteinees">Crêpes protéinées</a><div class="slot">~25 g</div></td><td><a class="link" href="#r-seitan-maison">Seitan maison + riz</a><div class="slot">~40 g</div></td><td><a class="link" href="#r-poivrons-tomates-oeufs">Poivrons, tomates, œufs</a><div class="slot">~24 g</div></td></tr><tr><td><b>Ven</b></td><td><a class="link" href="#r-porridge">Porridge protéiné</a><div class="slot">~28 g</div></td><td><a class="link" href="#r-poivrons-tomates-oeufs">Poivrons, tomates, œufs</a><div class="slot">~24 g</div></td><td><a class="link" href="#r-udon-cacahuete-edamame">Udon cacahuète</a><div class="slot">~28 g</div></td></tr><tr><td><b>Sam</b></td><td><a class="link" href="#r-porridge">Porridge protéiné</a><div class="slot">~28 g</div></td><td><a class="link" href="#r-seitan-maison">Seitan maison + riz</a><div class="slot">~40 g</div></td><td><a class="link" href="#r-udon-cacahuete-edamame">Udon cacahuète</a><div class="slot">~28 g</div></td></tr><tr><td><b>Dim</b></td><td><a class="link" href="#r-porridge">Porridge protéiné</a><div class="slot">~28 g</div></td><td><a class="link" href="#r-pates-epinards-amandes">Pâtes épinards amandes</a><div class="slot">~18 g</div></td><td><a class="link" href="#r-patate-douce-oeufs-feta">Patate douce, œufs, feta</a><div class="slot">~28 g</div></td></tr>
+  </tbody>
+</table>
+<div class="aisle">Préparer samedi</div>
+<div class="card">
+  <h3>Seitan maison + riz · 4 portions</h3>
+  <p>Samedi après les courses, ~1 h (TikTok). Riz du placard.</p>
+  <div class="uses">Lun midi · Mar soir · Jeu midi · Sam midi — congèle Jeu et Sam si tu cuisines tout samedi.</div>
+</div><div class="card">
+  <h3>Tofu, brocoli et riz · 2 portions</h3>
+  <p>Samedi, ~40 min (TikTok, riz à la place du quinoa).</p>
+  <div class="uses">Lun soir · Mer midi</div>
+</div><div class="card">
+  <h3>Pâtes épinards (5★) · 2 portions</h3>
+  <p>Mardi midi, 15 min. Dimanche midi tu recuis une petite fournée (pâtes du placard).</p>
+  <div class="uses">Mar midi · Mer soir (burrata) · Dim midi</div>
+</div><div class="card">
+  <h3>Poivrons, tomates et œufs · 2 portions</h3>
+  <p>Jeudi soir (TikTok). Le 2e repas = vendredi midi.</p>
+  <div class="uses">Jeu soir · Ven midi</div>
+</div><div class="card">
+  <h3>Udon cacahuète edamame · 2 portions</h3>
+  <p>Vendredi soir (TikTok). Beurre de cacahuète du sachet, pas la poudre.</p>
+  <div class="uses">Ven soir · Sam soir</div>
+</div><div class="card">
+  <h3>Patate douce, œufs et feta · 1 portions</h3>
+  <p>Dimanche soir, four de la résidence (le seul aller).</p>
+  <div class="uses">Dim soir</div>
+</div>
+    </section>
+    <section id="recettes">
+      <h2>Recettes</h2>
+      <details class="recipe" id="r-chili">
+  <summary>Chili sin carne<span class="sub">29 g · 1,55 € / part</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">10 min prépa · 25 min cuisson · 3 jours au frigo, le reste au congélateur.</p>
+  <p>150 g soja texturé · 400 g haricots rouges · 2 oignons · 1 poivron · 800 g tomates pelées · épices (cumin, paprika, piment)</p>
+  
+  <ol><li>Réhydrater le soja 10 min dans l&#x27;eau bouillante, égoutter.</li><li>Faire revenir oignons et poivron.</li><li>Ajouter soja, haricots, tomates, épices. 25 min à couvert.</li><li>Répartir en 4 boîtes.</li></ol>
+</details>
+<details class="recipe" id="r-seitan">
+  <summary>Seitan poêlé + riz<span class="sub">38 g · 2,10 € / part</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">10 min · 20 min riz · 3 jours au frigo.</p>
+  <p>400 g seitan · 240 g riz cru · 400 g épinards surgelés · sauce soja</p>
+  
+  <ol><li>Cuire tout le riz d&#x27;un coup, répartir en 3.</li><li>Poêler le seitan tranché, déglacer à la soja.</li><li>Épinards à la poêle 4 min.</li><li>Assembler les 3 portions.</li></ol>
+</details>
+<details class="recipe" id="r-curry">
+  <summary>Curry de lentilles<span class="sub">26 g · 1,40 € / part</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">10 min · 25 min · 3 jours au frigo.</p>
+  <p>300 g lentilles · 1 oignon · 2 carottes · 200 g épinards · 400 ml lait de coco · curry / curcuma</p>
+  
+  <ol><li>Oignon + carottes 5 min.</li><li>Lentilles, épices, coco, 2× d&#x27;eau. 25 min.</li><li>Épinards en fin de cuisson.</li><li>2 boîtes.</li></ol>
+</details>
+<details class="recipe" id="r-porridge">
+  <summary>Porridge protéiné<span class="sub">28 g · 0,85 € / part</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">5 min, micro-ondes · Flocons et skyr au frigo — assemblé le matin.</p>
+  <p>80 g flocons · 200 ml lait · 100 g skyr · 20 g beurre de cacahuète · 1/2 banane</p>
+  
+  <ol><li>Flocons + lait, 2 min micro-ondes.</li><li>Skyr et beurre de cacahuète.</li><li>Banane.</li></ol>
+</details>
+<details class="recipe" id="r-oeufs">
+  <summary>Œufs, pain, fruit<span class="sub">32 g · 1,10 € / part</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">8 min, plaques · —</p>
+  <p>3 œufs · 2 tranches de pain · 20 g fromage râpé · fruit</p>
+  
+  <ol><li>Œufs brouillés ou omelette.</li><li>Pain + fromage.</li><li>Fruit.</li></ol>
+</details>
+<details class="recipe" id="r-seitan-maison">
+  <summary>Seitan maison<span class="sub">40 g</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">Voir TikTok · 3–4 jours au frigo / congélation.</p>
+  <p>200 g pois chiches · 500 ml bouillon de légumes (150 ml pâte + 350 ml cuisson) · 200 g gluten de blé · 2 c. à soupe levure maltée · 1 c. à soupe curry · 1 c. à soupe herbes de Provence · 1 c. à café poudre d’ail · 1 c. à café paprika (facultatif) · sel, poivre</p>
+  <p class="meta">Un batch = plusieurs repas (midi et/ou soir).</p>
+  <p><a class="tiktok" href="https://vm.tiktok.com/ZN8Lcyg2F/">Voir comment faire — TikTok</a></p>
+</details>
+<details class="recipe" id="r-patate-douce-oeufs-feta">
+  <summary>Patate douce, œufs et feta<span class="sub">28 g</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">Voir TikTok · Mieux à l’instant. Patate cuite 2 jours au frigo.</p>
+  <p>1 grosse patate douce · 2 œufs · huile d’olive · feta ou chèvre · persil frais · paprika fumé · poivre · crème fouettée à la feta (optionnel)</p>
+  
+  <p><a class="tiktok" href="https://vm.tiktok.com/ZN8Lchw5R/">Voir comment faire — TikTok</a></p>
+</details>
+<details class="recipe" id="r-poivrons-tomates-oeufs">
+  <summary>Poivrons, tomates et œufs (2 repas)<span class="sub">24 g</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">Voir TikTok · 2 jours au frigo.</p>
+  <p>4 tomates · 1 poivron rouge · 1 poivron jaune · 1 oignon · 2 gousses d’ail · 200 g pois chiches égouttés (à la place du thon) · 4 œufs · 300 g pain complet · sel, poivre, cumin · persil ou coriandre · 2 c. à café d’huile</p>
+  <p class="meta">Version végétarienne : pois chiches à la place des 80 g de thon. 2 portions = 2 repas.</p>
+  <p><a class="tiktok" href="https://vm.tiktok.com/ZN8LcPTp1/">Voir comment faire — TikTok</a></p>
+</details>
+<details class="recipe" id="r-udon-cacahuete-edamame">
+  <summary>Udon cacahuète pimentée<span class="sub">35 g</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">Voir TikTok · 2 jours au frigo.</p>
+  <p>75 g poudre de beurre de cacahuète · 2 c. à soupe huile pimentée croustillante · jus d’un demi-citron · 1 gousse d’ail râpée · environ 120 ml d’eau · 2 c. à soupe sauce soja · 1 c. à café sucre brun · 160 g alternative végétale au poulet (ex. Endori BBQ) · 300 g nouilles udon cuites · 120 g edamames</p>
+  
+  <p><a class="tiktok" href="https://vm.tiktok.com/ZN8LcHvBJ/">Voir comment faire — TikTok</a></p>
+</details>
+<details class="recipe" id="r-tofu-brocoli-quinoa">
+  <summary>Tofu, brocoli et quinoa<span class="sub">54 g</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">Voir TikTok · 3 jours au frigo.</p>
+  <p>600 g tofu · 400 g brocolis · sel, poivre, paprika · 200 ml sauce soja · 20 g beurre de cacahuètes · vinaigre de riz · 600 g quinoa · 20 g cacahuètes</p>
+  <p class="meta">Auteur : 587 kcal / 54 g protéines par part (2 portions). Le quinoa est probablement déjà cuit ; à vérifier sur la vidéo.</p>
+  <p><a class="tiktok" href="https://vm.tiktok.com/ZN8LcHCyu/">Voir comment faire — TikTok</a></p>
+</details>
+<details class="recipe" id="r-pates-epinards-amandes">
+  <summary>Pâtes épinards, amandes et parmesan<span class="sub">18 g</span></summary>
+  <p class="stars">★★★★★ <span class="meta">Priorité</span></p>
+  <p class="meta">Voir TikTok · 2 jours au frigo.</p>
+  <p>250 g pâtes · 100 g pousses d’épinards · 20 g amandes · 10 g parmesan · 10 ml huile d’olive · sel, poivre, ail, paprika · 20 ml d’eau</p>
+  <p class="meta">Déjà testé — 5 étoiles.</p>
+  <p><a class="tiktok" href="https://vm.tiktok.com/ZN8LcCLLj/">Voir comment faire — TikTok</a></p>
+</details>
+<details class="recipe" id="r-crepes-proteinees">
+  <summary>Crêpes protéinées<span class="sub">25 g</span></summary>
+  <p class="stars">☆☆☆☆☆ <span class="meta">Pas encore noté</span></p>
+  <p class="meta">12 min · Pâte au frigo 24 h. Cuisson le matin.</p>
+  <p>45 g flocons d’avoine · 3 œufs · 2/3 de banane (le reste se mange pendant la prépa)</p>
+  
+  <ol><li>Mixer ou écraser avoine + œufs + banane.</li><li>Cuire en crêpes 12 min environ.</li><li>Manger le tiers de banane restant pendant la cuisson.</li></ol>
+</details>
+    </section>
+    <section id="stock">
+      <h2>Stock</h2>
+      <p class="note">Stock actuel (avant courses). Après la semaine du 24 août : plus de burrata ni de riz ; pâtes ~1,1 kg ; ~10 œufs s’il te reste la boîte neuve.</p>
+<div class="row inv">
+  <div><span class="name">Œufs</span><span class="meta">pièce</span></div>
+  <div class="price">10</div>
+</div>
+<div class="row inv">
+  <div><span class="name">Riz</span><span class="meta">g</span></div>
+  <div class="price">500</div>
+</div>
+<div class="row inv">
+  <div><span class="name">Lait</span><span class="meta">ml</span></div>
+  <div class="price">2000</div>
+</div>
+<div class="row inv">
+  <div><span class="name">Fromage râpé</span><span class="meta">g</span></div>
+  <div class="price">250</div>
+</div>
+<div class="row inv">
+  <div><span class="name">Pâtes</span><span class="meta">g</span></div>
+  <div class="price">1500</div>
+</div>
+<div class="row inv">
+  <div><span class="name">Burrata</span><span class="meta">pièce</span></div>
+  <div class="price">1</div>
+</div>
+<div class="row inv">
+  <div><span class="name">Epinards</span><span class="meta">g</span></div>
+  <div class="price">300</div>
+</div>
+    </section>
+    <section id="budget">
+      <h2>Budget</h2>
+      <div class="kvs">
+  <div><b>50,00 €</b><span>Plafond courses</span></div>
+  <div><b>40,93 €</b><span>À la caisse (Super U)</span></div>
+  <div><b>32,50 €</b><span>Consommé cette semaine</span></div>
+  <div><b>9,07 €</b><span>Marge</span></div>
+</div>
+<p class="note">Prix indicatifs — à corriger au crayon au Super U si besoin.</p>
+    </section>
+  </main>
+</body>
+</html>

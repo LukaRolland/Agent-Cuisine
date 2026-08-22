@@ -1,0 +1,166 @@
+{
+  "store": "Super U",
+  "updatedAt": "2026-08-22T13:48:16",
+  "items": {
+    "seitan": {
+      "name": "Seitan",
+      "qtyLabel": "400 g",
+      "price": 3.95
+    },
+    "soja": {
+      "name": "Soja texturé",
+      "qtyLabel": "300 g",
+      "price": 1.99
+    },
+    "oeufs": {
+      "name": "Œufs",
+      "qtyLabel": "x12",
+      "price": 2.45
+    },
+    "skyr": {
+      "name": "Skyr 0%",
+      "qtyLabel": "1 kg",
+      "price": 3.19
+    },
+    "lentilles": {
+      "name": "Lentilles",
+      "qtyLabel": "500 g",
+      "price": 1.45
+    },
+    "haricots": {
+      "name": "Haricots rouges",
+      "qtyLabel": "2 × 400 g",
+      "price": 1.78
+    },
+    "riz": {
+      "name": "Riz",
+      "qtyLabel": "1 kg",
+      "price": 1.55
+    },
+    "avoine": {
+      "name": "Flocons d'avoine",
+      "qtyLabel": "500 g",
+      "price": 1.19
+    },
+    "pain": {
+      "name": "Pain complet",
+      "qtyLabel": "400 g",
+      "price": 1.15
+    },
+    "lait": {
+      "name": "Lait",
+      "qtyLabel": "2 L",
+      "price": 1.7
+    },
+    "fromage": {
+      "name": "Fromage râpé",
+      "qtyLabel": "200 g",
+      "price": 1.79
+    },
+    "coco": {
+      "name": "Lait de coco",
+      "qtyLabel": "400 ml",
+      "price": 1.35
+    },
+    "epinards": {
+      "name": "Épinards surgelés",
+      "qtyLabel": "600 g",
+      "price": 1.69
+    },
+    "bananes": {
+      "name": "Bananes",
+      "qtyLabel": "1 kg",
+      "price": 1.29
+    },
+    "tomates": {
+      "name": "Tomates pelées",
+      "qtyLabel": "4 × 400 g",
+      "price": 2.8
+    },
+    "oignons": {
+      "name": "Oignons",
+      "qtyLabel": "1 kg",
+      "price": 1.39
+    },
+    "poivron": {
+      "name": "Poivrons",
+      "qtyLabel": "2",
+      "price": 1.8
+    },
+    "carottes": {
+      "name": "Carottes",
+      "qtyLabel": "1 kg",
+      "price": 0.99
+    },
+    "cacahuete": {
+      "name": "Beurre de cacahuète",
+      "qtyLabel": "350 g",
+      "price": 2.49
+    },
+    "soja-sauce": {
+      "name": "Sauce soja",
+      "qtyLabel": "250 ml",
+      "price": 1.25
+    },
+    "tofu": {
+      "name": "Tofu",
+      "qtyLabel": "2 × 200 g",
+      "price": 4.58
+    },
+    "pois-chiches": {
+      "name": "Pois chiches",
+      "qtyLabel": "400 g",
+      "price": 0.89
+    },
+    "feta": {
+      "name": "Feta",
+      "qtyLabel": "200 g",
+      "price": 2.19
+    },
+    "edamame": {
+      "name": "Edamames surgelés",
+      "qtyLabel": "400 g",
+      "price": 2.39
+    },
+    "gluten": {
+      "name": "Gluten de blé",
+      "qtyLabel": "250 g",
+      "price": 3.49
+    },
+    "udon": {
+      "name": "Nouilles udon",
+      "qtyLabel": "400 g",
+      "price": 2.19
+    },
+    "brocoli": {
+      "name": "Brocolis",
+      "qtyLabel": "400 g",
+      "price": 1.49
+    },
+    "tomates-fraiches": {
+      "name": "Tomates",
+      "qtyLabel": "1 kg",
+      "price": 1.79
+    },
+    "ail": {
+      "name": "Ail",
+      "qtyLabel": "1 tête",
+      "price": 0.79
+    },
+    "patate-douce": {
+      "name": "Patate douce",
+      "qtyLabel": "1 grosse",
+      "price": 1.19
+    },
+    "levure": {
+      "name": "Levure maltée",
+      "qtyLabel": "80 g",
+      "price": 2.79
+    },
+    "bouillon": {
+      "name": "Bouillon de légumes",
+      "qtyLabel": "8 cubes",
+      "price": 0.95
+    }
+  }
+}

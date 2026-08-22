@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#161410" />
+  <title>Semaine</title>
+  <style>
+    :root {
+      --bg: #161410; --bg-2: #1e1b16; --ink: #f3eadc; --muted: #b7ae9e;
+      --dim: #8a8274; --line: #2f2b24; --accent: #c9d4a3; --warn: #e0b07a;
+      --pad: max(16px, env(safe-area-inset-left));
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+    header.app {
+      position: sticky; top: 0; z-index: 5; background: var(--bg);
+      padding: calc(12px + env(safe-area-inset-top)) var(--pad) 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    header.app h1 {
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--dim); margin: 0 0 4px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
+    .dot.ok { background: #9cba8a; }
+    .dot.off { background: var(--warn); }
+    .totals { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .totals strong { font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+    .totals span { color: var(--muted); font-size: 13px; }
+    .bar { height: 4px; background: var(--line); margin-top: 10px; }
+    .bar i { display: block; height: 100%; background: var(--accent); width: 0; }
+    .tools { display: flex; gap: 8px; margin-left: auto; }
+    .icon {
+      appearance: none; background: var(--bg-2); border: 1px solid var(--line);
+      color: var(--ink); width: 36px; height: 36px; border-radius: 8px;
+      display: grid; place-items: center;
+    }
+    .icon.on { border-color: var(--accent); color: var(--accent); }
+    .icon.wide {
+      width: auto; padding: 0 10px; font: 650 11px/36px sans-serif;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    nav.tabs {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: var(--bg-2); border-top: 1px solid var(--line);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    nav.tabs button {
+      appearance: none; background: none; border: 0; color: var(--dim);
+      font: 600 10px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+      text-transform: uppercase; letter-spacing: .04em;
+      padding: 12px 2px 10px; min-height: 52px;
+    }
+    nav.tabs button.on { color: var(--accent); }
+    main { padding: 12px var(--pad) 24px; }
+    .aisle { margin: 18px 0 8px; font-size: 12px; font-weight: 650;
+      letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .row {
+      display: grid; grid-template-columns: 28px 1fr auto; gap: 12px;
+      align-items: center; padding: 12px 0; min-height: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+    .row.inv { grid-template-columns: 1fr 88px 52px; }
+    .row.done .name, .row.done .meta { color: var(--dim); text-decoration: line-through; }
+    .tick {
+      width: 26px; height: 26px; border: 1.5px solid var(--muted); border-radius: 6px;
+      background: transparent;
+    }
+    .row.done .tick { background: var(--accent); border-color: var(--accent); }
+    .name { font-weight: 600; }
+    .meta { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+    .price { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+    .row.done .price { color: var(--dim); }
+    .price-box {
+      width: 88px; height: 36px; border: 1.5px solid var(--accent);
+      background: var(--bg-2); color: var(--ink); text-align: right;
+      font: 600 14px/1 sans-serif; padding: 0 8px; border-radius: 6px;
+    }
+    .price-box:focus {
+      outline: 2px solid var(--accent); outline-offset: 1px;
+      background: #252018;
+    }
+    table.week { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.week th { text-align: left; color: var(--dim); font-size: 11px;
+      text-transform: uppercase; letter-spacing: .06em; padding: 8px 6px; font-weight: 650; }
+    table.week td { padding: 10px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+    table.week .slot { color: var(--muted); font-size: 12px; }
+    table.week button.link, button.link {
+      appearance: none; background: none; border: 0; padding: 0; margin: 0;
+      color: var(--ink); font: inherit; font-weight: 600; text-align: left;
+    }
+    .ext { color: var(--dim); font-style: italic; font-weight: 500; }
+    .card { background: var(--bg-2); border: 1px solid var(--line); padding: 14px; margin: 10px 0; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p, .card li { color: var(--muted); }
+    .card ol { padding-left: 18px; margin: 8px 0 0; }
+    .kvs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .kvs div { background: var(--bg-2); border: 1px solid var(--line); padding: 12px; }
+    .kvs b { display: block; font-size: 20px; font-weight: 650; }
+    .kvs span { color: var(--muted); font-size: 12px; }
+    details.recipe { border-bottom: 1px solid var(--line); padding: 12px 0; }
+    details.recipe summary {
+      font-weight: 650; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; gap: 8px; align-items: baseline;
+    }
+    details.recipe summary::-webkit-details-marker { display: none; }
+    details.recipe .sub { color: var(--muted); font-size: 13px; font-weight: 400; }
+    .uses { margin-top: 8px; font-size: 13px; color: var(--accent); }
+    .note { color: var(--muted); font-size: 14px; margin: 8px 0 16px; }
+    a.tiktok { color: var(--accent); font-weight: 650; word-break: break-all; }
+    .stars { display: flex; gap: 4px; margin: 8px 0; }
+    .stars button {
+      appearance: none; background: none; border: 0; padding: 6px 4px;
+      color: var(--line); font-size: 22px; line-height: 1; min-width: 32px; min-height: 40px;
+    }
+    .stars button.on { color: var(--warn); }
+    .add {
+      display: grid; grid-template-columns: 1fr 72px 64px 44px; gap: 8px;
+      margin-top: 16px; align-items: center;
+    }
+    .add input, .qty {
+      height: 40px; border: 1px solid var(--line); background: var(--bg-2);
+      color: var(--ink); padding: 0 8px; font: inherit; border-radius: 6px; width: 100%;
+    }
+    .add button, .ghost {
+      appearance: none; height: 40px; border: 1px solid var(--line);
+      background: var(--bg-2); color: var(--ink); font: 650 13px sans-serif;
+    }
+    .ghost.danger { color: var(--warn); border: 0; background: none; font-size: 20px; }
+    button.reset {
+      appearance: none; background: none; border: 1px solid var(--line);
+      color: var(--muted); font: 600 12px/1 sans-serif; letter-spacing: .04em;
+      text-transform: uppercase; padding: 10px 12px; margin-top: 18px; width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header class="app">
+    <h1>
+      <i class="dot" id="dot"></i>
+      <span id="title">Semaine</span>
+      <span class="tools" id="tools"></span>
+    </h1>
+    <div class="totals">
+      <strong id="hero">—</strong>
+      <span id="sub">—</span>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <main id="main">
+    <p class="note">Chargement de l’app… Si ça reste bloqué, ouvre <a class="tiktok" href="semaine.html">la liste figée</a> (elle s’affiche sans JavaScript).</p>
+  </main>
+  <nav class="tabs" id="tabs"></nav>
+  <script>
+    const euro = (n) => (Number(n) || 0).toFixed(2).replace(".", ",") + " €";
+    const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+
+    let tab = "courses";
+    let editPrices = false;
+    let synced = false;
+    let checks = {};
+    let prices, pantry, ratings, recipes, week;
+
+    const checkKey = () => "cuisine-checks-" + (week && week.id || "x");
+
+    function readCache() {
+      try {
+        const v = JSON.parse(localStorage.getItem("cuisine-state") || "null");
+        if (v && v.week && v.prices) return v;
+      } catch (e) {}
+      return null;
+    }
+
+    async function loadJson(path, fallback) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4000);
+        const r = await fetch(path, { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(t);
+        if (!r.ok) throw new Error(String(r.status));
+        return await r.json();
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function boot() {
+      try {
+        const cached = readCache();
+        let p, pan, rat, rec, w;
+        if (window.BOOT && window.BOOT.week && window.BOOT.prices) {
+          p = window.BOOT.prices;
+          pan = window.BOOT.pantry;
+          rat = window.BOOT.ratings;
+          rec = window.BOOT.recipes;
+          w = window.BOOT.week;
+        } else {
+          [p, pan, rat, rec, w] = await Promise.all([
+            loadJson("/data/prices.json", cached && cached.prices),
+            loadJson("/data/pantry.json", cached && cached.pantry),
+            loadJson("/data/ratings.json", cached && cached.ratings),
+            loadJson("/data/recipes.json", cached && cached.recipes),
+            loadJson("/data/week.json", cached && cached.week)
+          ]);
+        }
+        prices = p; pantry = pan; ratings = rat; recipes = rec; week = w;
+        if (!prices || !prices.items || !week || !week.days) {
+          document.getElementById("main").textContent =
+            "Menu introuvable. Recharge la page ou rouvre le nouveau lien.";
+          return;
+        }
+        try {
+          checks = JSON.parse(localStorage.getItem(checkKey()) || "{}") || {};
+        } catch (e) {
+          checks = {};
+        }
+        synced = location.protocol.startsWith("http") && location.hostname !== "127.0.0.1";
+        cacheLocal();
+        draw();
+      } catch (e) {
+        document.getElementById("main").textContent = "Erreur de chargement. Recharge la page.";
+      }
+    }
+
+    function cacheLocal() {
+      localStorage.setItem("cuisine-state", JSON.stringify({ prices, pantry, ratings, recipes, week }));
+      localStorage.setItem(checkKey(), JSON.stringify(checks));
+    }
+
+    async function save(kind, payload) {
+      cacheLocal();
+      try {
+        const r = await fetch("/api/" + kind, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        synced = r.ok;
+      } catch {
+        synced = false;
+      }
+      setDot();
+    }
+
+    function setDot() {
+      const el = document.getElementById("dot");
+      el.className = "dot " + (synced ? "ok" : "off");
+      el.title = synced ? "Enregistré dans data/ sur le PC" : "Brouillon local — reconnecte le Wi-Fi du PC pour figer";
+    }
+
+    function shopItems() {
+      return week.shop.flatMap((a) => a.ids.map((id) => ({ id, aisle: a.aisle, ...prices.items[id] })))
+        .filter((i) => i.name);
+    }
+
+    function remaining() {
+      return shopItems().filter((i) => !checks[i.id]).reduce((s, i) => s + Number(i.price || 0), 0);
+    }
+
+    function purchaseTotal() {
+      return shopItems().reduce((s, i) => s + Number(i.price || 0), 0);
+    }
+
+    function setHero() {
+      document.getElementById("title").textContent = week.title;
+      const bar = document.getElementById("bar");
+      const total = purchaseTotal();
+      if (tab === "courses") {
+        const left = remaining();
+        const n = shopItems().length;
+        const done = shopItems().filter((i) => checks[i.id]).length;
+        document.getElementById("hero").textContent = euro(left) + " restant";
+        document.getElementById("sub").textContent = done + " / " + n + " · " + (prices.store || "Super U") + " " + euro(total);
+        bar.style.width = (n ? 100 * done / n : 0) + "%";
+      } else if (tab === "stock") {
+        document.getElementById("hero").textContent = pantry.items.length + " aliments";
+        document.getElementById("sub").textContent = "Corrige avant le prochain samedi";
+        bar.style.width = "0%";
+      } else {
+        document.getElementById("hero").textContent = euro(total) + " / 50 €";
+        document.getElementById("sub").textContent = week.proteinAvg + " g prot/j · " + week.cookMinutes + " min";
+        bar.style.width = (100 * total / week.budgetMax) + "%";
+      }
+      const tools = document.getElementById("tools");
+      const pencil = tab === "courses"
+        ? `<button class="icon ${editPrices ? "on" : ""}" data-act="pencil" aria-label="Modifier les prix" title="Modifier les prix">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+          </button>`
+        : "";
+      tools.innerHTML = `<button class="icon wide" data-act="save-phone">Liste</button>` + pencil;
+    }
+
+    function mealCell(id) {
+      const m = week.meals[id];
+      if (!m) return id;
+      if (m.ext) return `<span class="ext">RU</span>`;
+      return `<button class="link" data-open="${m.recipe}">${m.name}</button><div class="slot">~${m.protein} g</div>`;
+    }
+
+    function starsHtml(id) {
+      const n = Number((ratings.stars || {})[id] || 0);
+      let html = `<div class="stars" data-stars="${id}">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<button data-star="${i}" class="${i <= n ? "on" : ""}" aria-label="${i} étoile${i > 1 ? "s" : ""}">★</button>`;
+      }
+      return html + `</div><p class="meta">${n === 1 ? "Ne plus refaire" : n === 5 ? "Priorité" : n ? n + " / 5" : "Pas encore noté"}</p>`;
+    }
+
+    function renderCourses() {
+      return `<p class="note">Pour le Super U : bouton <b>Liste</b> en haut. Tu arrives sur une page déjà remplie. Ensuite Partager → Enregistrer dans Fichiers. N’enregistre pas <i>cette</i> page-ci (l’app), seulement la liste figée.</p>`
+        + week.shop.map((a) => {
+        const rows = a.ids.map((id) => {
+          const item = prices.items[id];
+          if (!item) return "";
+          const price = editPrices
+            ? `<input class="price-box" type="text" inputmode="decimal" data-price="${id}" value="${Number(item.price).toFixed(2)}" />`
+            : `<div class="price">${euro(item.price)}</div>`;
+          return `<div class="row ${checks[id] ? "done" : ""}" data-id="${id}">
+            <button class="tick" aria-label="${item.name}"></button>
+            <div><span class="name">${item.name}</span><span class="meta">${item.qtyLabel}</span></div>
+            ${price}
+          </div>`;
+        }).join("");
+        return `<div class="aisle">${a.aisle}</div>${rows}`;
+      }).join("") + `<button class="reset" data-act="reset">Réinitialiser les cases</button>`;
+    }
+
+    function renderSemaine() {
+      return `<p class="note">${week.note}</p>
+        <table class="week">
+          <thead><tr><th></th><th>Matin</th><th>Midi</th><th>Soir</th></tr></thead>
+          <tbody>${week.days.map((d) =>
+            `<tr><td><b>${d.d}</b></td><td>${mealCell(d.matin)}</td><td>${mealCell(d.midi)}</td><td>${mealCell(d.soir)}</td></tr>`
+          ).join("")}</tbody>
+        </table>
+        <div class="aisle">Préparer samedi</div>
+        ${week.batches.map((b) => `
+          <div class="card">
+            <h3>${b.name} · ${b.portions} portions</h3>
+            <p>${b.when}</p>
+            <div class="uses">${b.uses}</div>
+          </div>`).join("")}`;
+    }
+
+    function renderRecettes() {
+      const list = (recipes.recipes || []).filter((r) => !r.archived);
+      return `<p class="note">1 étoile = ne plus jamais. 5 = à prioriser. Envoie-moi tes recettes TikTok en message, je les range dans data/recipes.json.</p>`
+        + list.map((r) => {
+          const prot = r.proteinPerServing || r.protein;
+          const cost = r.costPerServing ? " · " + euro(r.costPerServing) + " / part" : "";
+          const how = r.sourceUrl
+            ? `<p><a class="tiktok" href="${r.sourceUrl}" target="_blank" rel="noopener">Voir comment faire — TikTok</a></p>`
+            : `<ol>${(r.steps || []).map((s) => `<li>${s}</li>`).join("")}</ol>`;
+          const extra = r.notes ? `<p class="meta">${r.notes}</p>` : "";
+          return `
+        <details class="recipe" id="r-${r.id}">
+          <summary>${r.name}<span class="sub">${prot ? prot + " g" : "?"}${cost}</span></summary>
+          ${starsHtml(r.id)}
+          <p class="meta" style="margin:8px 0">${r.time || ""} · ${r.keep || ""}</p>
+          <p>${(r.ingredients || []).join(" · ")}</p>
+          ${extra}
+          ${how}
+        </details>`;
+        }).join("");
+    }
+
+    function renderStock() {
+      return `<p class="note">${pantry.note || "Ce que tu as déjà. L’agent s’en sert pour baisser la prochaine liste, et le recalcule après chaque planning."}</p>`
+        + pantry.items.map((it, idx) => `
+          <div class="row inv">
+            <div><span class="name">${it.name}</span><span class="meta">${it.unit}</span></div>
+            <input class="qty" inputmode="decimal" data-qty="${idx}" value="${it.qty}" />
+            <button class="ghost danger" data-del="${idx}" aria-label="Retirer">×</button>
+          </div>`).join("")
+        + `<div class="add">
+            <input id="new-name" placeholder="ex. brocoli" />
+            <input id="new-qty" inputmode="decimal" placeholder="1" />
+            <input id="new-unit" placeholder="pièce" />
+            <button data-act="add-stock">+</button>
+          </div>`;
+    }
+
+    function renderBudget() {
+      const total = purchaseTotal();
+      return `<div class="kvs">
+          <div><b>${euro(week.budgetMax)}</b><span>Plafond courses</span></div>
+          <div><b>${euro(total)}</b><span>À la caisse (${prices.store})</span></div>
+          <div><b>${euro(week.consumedEstimate)}</b><span>Consommé cette semaine</span></div>
+          <div><b>${euro(week.budgetMax - total)}</b><span>Marge</span></div>
+        </div>
+        <p class="note">Les prix viennent de data/prices.json — le crayon dans Courses les met à jour pour les prochaines listes. Le placard évite de racheter ce qui reste.</p>`;
+    }
+
+    const views = {
+      courses: renderCourses,
+      semaine: renderSemaine,
+      recettes: renderRecettes,
+      stock: renderStock,
+      budget: renderBudget
+    };
+
+    function draw() {
+      document.getElementById("main").innerHTML = views[tab]();
+      document.getElementById("tabs").innerHTML = [
+        ["courses", "Courses"],
+        ["semaine", "Semaine"],
+        ["recettes", "Recettes"],
+        ["stock", "Stock"],
+        ["budget", "Budget"]
+      ].map(([id, label]) =>
+        `<button class="${tab === id ? "on" : ""}" data-tab="${id}">${label}</button>`
+      ).join("");
+      setHero();
+      setDot();
+    }
+
+    function saveOnPhone() {
+      location.href = new URL("semaine.html", location.href).href;
+    }
+
+    document.body.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".price-box, .qty, .add")) e.stopPropagation();
+    }, true);
+
+    document.body.addEventListener("click", (e) => {
+      if (e.target.closest(".price-box, .qty, .add, input")) return;
+      const t = e.target.closest("[data-tab], [data-act], .tick, [data-open], [data-star], [data-del], .row");
+      if (!t) return;
+      if (t.dataset.tab) { tab = t.dataset.tab; draw(); return; }
+      if (t.dataset.act === "pencil") { editPrices = !editPrices; draw(); return; }
+      if (t.dataset.act === "save-phone") { saveOnPhone(); return; }
+      if (t.dataset.act === "reset") { checks = {}; cacheLocal(); draw(); return; }
+      if (t.dataset.act === "add-stock") {
+        const name = document.getElementById("new-name").value.trim();
+        const qty = Number(String(document.getElementById("new-qty").value).replace(",", ".")) || 0;
+        const unit = document.getElementById("new-unit").value.trim() || "pièce";
+        if (!name) return;
+        pantry.items.push({ id: slug(name), name, qty, unit });
+        pantry.source = "user";
+        save("pantry", pantry);
+        draw();
+        return;
+      }
+      if (t.dataset.open) {
+        tab = "recettes";
+        draw();
+        const el = document.getElementById("r-" + t.dataset.open);
+        if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        return;
+      }
+      if (t.dataset.star) {
+        const wrap = t.closest("[data-stars]");
+        const id = wrap.dataset.stars;
+        const n = Number(t.dataset.star);
+        ratings.stars = ratings.stars || {};
+        ratings.stars[id] = ratings.stars[id] === n ? 0 : n;
+        save("ratings", ratings);
+        draw();
+        const el = document.getElementById("r-" + id);
+        if (el) el.open = true;
+        return;
+      }
+      if (t.dataset.del != null) {
+        pantry.items.splice(Number(t.dataset.del), 1);
+        pantry.source = "user";
+        save("pantry", pantry);
+        draw();
+        return;
+      }
+      const row = t.closest(".row");
+      if (row && row.dataset.id) {
+        checks[row.dataset.id] = !checks[row.dataset.id];
+        cacheLocal();
+        draw();
+      }
+    });
+
+    document.body.addEventListener("change", (e) => {
+      const price = e.target.closest("[data-price]");
+      if (price) {
+        const id = price.dataset.price;
+        const val = Number(String(price.value).replace(",", "."));
+        if (!Number.isFinite(val) || val < 0) return;
+        prices.items[id].price = Math.round(val * 100) / 100;
+        save("prices", prices);
+        setHero();
+        return;
+      }
+      const qty = e.target.closest("[data-qty]");
+      if (qty) {
+        const i = Number(qty.dataset.qty);
+        pantry.items[i].qty = Number(String(qty.value).replace(",", ".")) || 0;
+        pantry.source = "user";
+        save("pantry", pantry);
+      }
+    });
+
+    boot();
+  </script>
+</body>
+</html>
